@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432080">
+<title>PREMIER EXPERT | تحليل الدوري الإنجليزي</title>
+<style>
+:root{--purple:#6d35c7;--deep:#432080;--lav:#f2ecfc;--ink:#211a2e;--muted:#777184;--line:#ece8f3;--green:#16845b;--amber:#a96b09;--red:#b33d4b;--bg:#f7f5fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{background:linear-gradient(125deg,#30145e,#7945d1);color:#fff;padding:20px max(18px,calc((100% - 1160px)/2)) 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:900;letter-spacing:.5px}.brand span{color:#e4d4ff}.pill{font-size:11px;background:#ffffff20;border:1px solid #ffffff44;border-radius:30px;padding:6px 10px}
+h1{font-size:25px;margin:23px 0 5px}.sub{color:#e8ddfa;font-size:13px;line-height:1.8}
+.wrap{max-width:1160px;margin:auto;padding:18px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{border:1px solid var(--line);background:white;border-radius:11px;padding:10px 12px;color:var(--ink);font:inherit}
+.btn{border:0;background:var(--purple);color:#fff;padding:10px 15px;border-radius:11px;font-weight:800;cursor:pointer}.btn.secondary{background:var(--lav);color:var(--deep)}.btn:disabled{opacity:.6;cursor:wait}
+.nav{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#5b5268;padding:10px 15px;border-radius:12px;font-weight:750;cursor:pointer}.nav button.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 5px 18px #29134d08;margin-bottom:14px}.section-title{font-size:16px;font-weight:900;margin:0 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}.kpi b{display:block;font-size:22px;color:var(--deep)}.kpi span{font-size:11px;color:var(--muted)}
+.match{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;cursor:pointer;transition:.15s}.match:hover{border-color:#b99ce9;transform:translateY(-1px)}.match-head,.match-foot{display:flex;justify-content:space-between;gap:8px;align-items:center}.league{font-size:11px;color:var(--muted)}.status{font-size:10px;background:#f0ebf8;color:var(--deep);padding:5px 8px;border-radius:20px}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;font-weight:850;margin:15px 0}.team{font-size:14px}.vs{color:#9b92a8;font-size:11px}.match-foot{color:var(--muted);font-size:11px}
+.feature{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}.ico{width:37px;height:37px;border-radius:12px;background:var(--lav);display:grid;place-items:center;font-size:17px;flex-shrink:0}.feature b{font-size:13px}.feature small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.panel{display:none}.panel.active{display:block}.notice{background:#fff8e8;border:1px solid #f4dfae;color:#75551a;border-radius:12px;padding:11px;font-size:11px;line-height:1.8;margin-top:12px}.info{background:#f2effa;border:1px solid #e5dcf5;color:#4c3673;border-radius:12px;padding:11px;font-size:12px;line-height:1.8}
+.sources{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.source{border:1px solid var(--line);border-radius:12px;padding:12px}.source b{display:block;font-size:13px}.source small{display:block;color:var(--muted);font-size:11px;line-height:1.6;margin:4px 0 8px}.source a{font-size:11px;color:var(--purple);font-weight:800;text-decoration:none}
+.tag{display:inline-block;padding:4px 7px;border-radius:20px;font-size:10px;background:#f1edf7;color:#66547e}.tag.pending{background:#fff4dc;color:var(--amber)}.tag.good{background:#e7f5ee;color:var(--green)}
+.detail{display:none;margin-top:14px}.detail.show{display:block}.detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.back{border:0;background:var(--lav);color:var(--deep);border-radius:10px;padding:9px 12px;font-weight:750;cursor:pointer}
+.analysis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.analysis-item{border:1px solid var(--line);border-radius:12px;padding:12px}.analysis-item b{display:block;font-size:16px;color:var(--deep);margin:6px 0}.analysis-item span{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:700}
+.empty{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px;line-height:1.9}.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+footer{text-align:center;color:#8d8798;font-size:11px;padding:22px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.analysis-grid{grid-template-columns:repeat(2,1fr)}.sources{grid-template-columns:1fr}h1{font-size:22px}.wrap{padding:13px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">PREMIER <span>EXPERT</span></div><div class="pill">منصة تحليل الدوري الإنجليزي الممتاز</div></div>
+ <h1>تحليل يومي مبني على تعدد المصادر</h1>
+ <div class="sub">مقارنة توقعات الخبراء · إحصائيات الفرق واللاعبين · الأهداف والركنيات والبطاقات · درجة اتفاق المصادر</div>
+</header>
+<main class="wrap">
+ <div class="toolbar">
+  <label class="muted" for="analysisDate">تاريخ التحليل:</label>
+  <input type="date" id="analysisDate">
+  <button class="btn" id="refreshBtn" onclick="loadDaily()">تحديث التحليل اليومي</button>
+  <span class="muted" id="updatedAt">لم يتم جلب بيانات بعد</span>
+ </div>
+ <div class="kpis">
+  <div class="kpi"><b id="matchesCount">—</b><span>مباريات اليوم</span></div>
+  <div class="kpi"><b id="sourcesCount">0/6</b><span>مصادر مرتبطة</span></div>
+  <div class="kpi"><b id="analysesCount">—</b><span>تحليلات متاحة</span></div>
+  <div class="kpi"><b id="agreementCount">—</b><span>متوسط اتفاق المصادر</span></div>
+ </div>
+ <div class="nav" id="nav">
+  <button class="active" data-tab="matches">مباريات اليوم</button>
+  <button data-tab="experts">مقارنة الخبراء</button>
+  <button data-tab="stats">الإحصائيات والأسواق</button>
+  <button data-tab="scorers">الهدافون</button>
+  <button data-tab="sources">مصادر التحليل</button>
+ </div>
+ <section class="panel active" id="matches">
+  <div class="grid">
+   <div class="card">
+    <h2 class="section-title">مباريات الدوري الإنجليزي</h2>
+    <div class="muted">تظهر المباريات الحقيقية بعد ربط واجهة البيانات الخلفية.</div>
+    <div id="matchesList" class="empty"><strong>لا توجد بيانات مباريات محمّلة</strong>اضغط «تحديث التحليل اليومي». يلزم إعداد API وربطه بالخادم لعرض جدول اليوم الفعلي.</div>
+   </div>
+   <div>
+    <div class="card">
+     <h2 class="section-title">محاور التحليل</h2>
+     <div class="feature"><div class="ico">🧠</div><div><b>توقعات الخبراء</b><small>تجميع ومقارنة توقعات المواقع دون اعتبارها ضماناً.</small></div></div>
+     <div class="feature"><div class="ico">⚽</div><div><b>الأهداف والهدافون</b><small>احتمالات التسجيل وOver/Under وبيانات xG عند توفرها.</small></div></div>
+     <div class="feature"><div class="ico">🚩</div><div><b>الركنيات والتسديدات</b><small>متوسطات الفريقين وآخر المباريات.</small></div></div>
+     <div class="feature"><div class="ico">🟨</div><div><b>البطاقات والأخطاء</b><small>إحصائيات الفريق والحكم واللاعبين عند توفر البيانات.</small></div></div>
+    </div>
+    <div class="card">
+     <h2 class="section-title">حالة النظام</h2>
+     <div class="info" id="systemStatus">واجهة المنصة جاهزة. لم يتم إعداد عنوان API بعد، لذلك لن نخترع مباريات أو توقعات.</div>
+    </div>
+   </div>
+  </div>
+  <div class="card detail" id="matchDetail">
+   <div class="detail-head"><div><div class="muted">ملف المباراة</div><h2 class="section-title" id="detailTitle">المباراة</h2></div><button class="back" onclick="closeDetail()">رجوع</button></div>
+   <div id="detailContent"></div>
+  </div>
+ </section>
+ <section class="panel" id="experts">
+  <div class="card"><h2 class="section-title">مقارنة توقعات المواقع والخبراء</h2>
+   <div class="muted">سيتم توحيد اختيارات المصادر في أسواق قابلة للمقارنة، مع تسجيل رابط المصدر ووقت آخر تحديث.</div>
+   <div class="empty"><strong>بانتظار بيانات المصادر</strong>لا توجد توقعات موثقة متاحة حالياً. لا تُعرض نسب أو أسماء خبراء على أنها حقيقية قبل جلبها والتحقق منها.</div>
+  </div>
+ </section>
+ <section class="panel" id="stats">
+  <div class="card"><h2 class="section-title">الإحصائيات والأسواق</h2>
+   <table><thead><tr><th>المؤشر</th><th>ما سيعرضه النظام</th><th>الحالة</th></tr></thead><tbody>
+    <tr><td>xG</td><td>الأهداف المتوقعة للفريق واللاعب</td><td><span class="tag pending">بانتظار الربط</span></td></tr>
+    <tr><td>Goals</td><td>أكثر/أقل من 1.5 و2.5 و3.5</td><td><span class="tag pending">بانتظار الربط</span></td></tr>
+    <tr><td>Corners</td><td>ركنيات الفريق وإجمالي المباراة</td><td><span class="tag pending">بانتظار الربط</span></td></tr>
+    <tr><td>Cards</td><td>البطاقات الصفراء والحمراء</td><td><span class="tag pending">بانتظار الربط</span></td></tr>
+    <tr><td>Shots</td><td>التسديدات والتسديدات على المرمى</td><td><span class="tag pending">بانتظار الربط</span></td></tr>
+    <tr><td>Fouls / Offside</td><td>الأخطاء والتسللات</td><td><span class="tag pending">بانتظار الربط</span></td></tr>
+   </tbody></table>
+  </div>
+ </section>
+ <section class="panel" id="scorers">
+  <div class="card"><h2 class="section-title">الهدافون واحتمالات التسجيل</h2>
+   <div class="empty"><strong>لا توجد بيانات لاعبين بعد</strong>سيحتاج هذا القسم إلى بيانات التشكيلات، دقائق اللعب، التسديدات، xG، واحتمال مشاركة اللاعب.</div>
+  </div>
+ </section>
+ <section class="panel" id="sources">
+  <div class="card"><h2 class="section-title">المواقع المعتمدة في خطة التحليل</h2>
+   <div class="muted" style="margin-bottom:12px">هذه روابط المصادر المختارة. ظهور الرابط لا يعني أن المنصة متصلة بها آلياً؛ بعض البيانات تحتاج ترخيصاً أو API أو إدخالاً موثقاً.</div>
+   <div class="sources">
+    <div class="source"><b>Squawka</b><small>إحصائيات ومقارنات وتحليلات كرة القدم.</small><a href="https://www.squawka.com/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+    <div class="source"><b>WhoScored</b><small>تقييمات اللاعبين، التشكيلات، ونقاط القوة والضعف.</small><a href="https://www.whoscored.com/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+    <div class="source"><b>Sofascore</b><small>نتائج وإحصائيات الفرق واللاعبين ومجريات المباريات.</small><a href="https://www.sofascore.com/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+    <div class="source"><b>Forebet</b><small>توقعات احتمالية ونماذج إحصائية للمباريات.</small><a href="https://www.forebet.com/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+    <div class="source"><b>Sports Mole</b><small>معاينات المباريات وتوقعات تحريرية.</small><a href="https://www.sportsmole.co.uk/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+    <div class="source"><b>PredictZ</b><small>توقعات مباريات كرة القدم والنتائج.</small><a href="https://www.predictz.com/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+   </div>
+   <div class="notice">مهم: لا يعتمد هذا الإصدار على كشط المواقع تلقائياً. يجب استخدام واجهات رسمية أو مزود بيانات مرخّص واحترام شروط كل موقع. لا نعرض معلومة على أنها من مصدر إلا بعد حفظ رابطها وتوقيت جلبها.</div>
+  </div>
+ </section>
+ <footer>PREMIER EXPERT · English Premier League · Daily analysis workspace</footer>
+</main>
+<script>
+const API_BASE = ""; // ضع عنوان الخادم هنا، مثال: https://your-api.example.com
+const API_PATH = "/api/daily-analysis";
+let dailyData = null;
+const $ = id => document.getElementById(id);
+const today = new Date();
+$('analysisDate').value = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ button.classList.add('active'); $(button.dataset.tab).classList.add('active');
+}));
+
+async function loadDaily(){
+ const btn=$('refreshBtn'), date=$('analysisDate').value;
+ if(!date){alert('اختر تاريخ التحليل أولاً.');return;}
+ btn.disabled=true;btn.textContent='جارٍ التحديث...';
+ $('systemStatus').textContent='نحاول الاتصال بخادم التحليل اليومي...';
+ try{
+  const response=await fetch(`${API_BASE}${API_PATH}?date=${encodeURIComponent(date)}`,{headers:{'Accept':'application/json'}});
+  if(!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data=await response.json();
+  dailyData=data;renderDaily(data);
+  $('updatedAt').textContent='آخر تحديث: '+new Date().toLocaleString('ar-DZ');
+  $('systemStatus').textContent='تم استلام البيانات من الخادم. راجع تاريخ التحديث والمصادر داخل كل تحليل.';
+ }catch(error){
+  $('systemStatus').textContent='تعذر جلب البيانات: لا يوجد خادم API مربوط حالياً أو أن الخادم غير متاح. الواجهة لا تنشئ توقعات وهمية.';
+  $('matchesList').innerHTML='<div class="empty"><strong>لم يتم الاتصال بمصدر البيانات</strong>الواجهة جاهزة، لكن يلزم بناء الخادم وربط مزود مباريات وإحصائيات ومصادر التوقعات. تفاصيل الاتصال: '+escapeHtml(error.message)+'</div>';
+  $('updatedAt').textContent='فشل الاتصال';
+ }finally{btn.disabled=false;btn.textContent='تحديث التحليل اليومي';}
+}
+function renderDaily(data){
+ const matches=Array.isArray(data.matches)?data.matches:[];
+ $('matchesCount').textContent=matches.length;
+ $('analysesCount').textContent=matches.filter(m=>m.analysis).length;
+ $('sourcesCount').textContent=(data.connected_sources??0)+'/6';
+ $('agreementCount').textContent=data.average_agreement!=null?Number(data.average_agreement).toFixed(1)+'%':'—';
+ if(!matches.length){$('matchesList').innerHTML='<div class="empty"><strong>لا توجد مباريات في البيانات المستلمة</strong>تحقق من التاريخ ومزود البيانات.</div>';return;}
+ $('matchesList').innerHTML=matches.map((m,i)=>`<article class="match" tabindex="0" role="button" onclick="openMatch(${i})" onkeydown="if(event.key==='Enter')openMatch(${i})">
+  <div class="match-head"><span class="league">الدوري الإنجليزي الممتاز</span><span class="status">${escapeHtml(m.status||'موعد غير محدد')}</span></div>
+  <div class="teams"><div class="team">${escapeHtml(m.home||'الفريق المضيف')}</div><div class="vs">VS</div><div class="team">${escapeHtml(m.away||'الفريق الضيف')}</div></div>
+  <div class="match-foot"><span>${escapeHtml(m.kickoff||'التوقيت غير متاح')}</span><span>عرض التحليل ←</span></div></article>`).join('');
+}
+function openMatch(index){
+ const m=dailyData?.matches?.[index];if(!m)return;
+ $('detailTitle').textContent=(m.home||'')+' × '+(m.away||'');
+ const a=m.analysis||{};
+ const fields=[['النتيجة الأكثر احتمالاً',a.score||'غير متاح'],['احتمال فوز المضيف',formatPct(a.home_win)],['احتمال التعادل',formatPct(a.draw)],['احتمال فوز الضيف',formatPct(a.away_win)],['أكثر/أقل 2.5',a.over_under_25||'غير متاح'],['الفريقان يسجلان',a.btts||'غير متاح'],['الركنيات',a.corners||'غير متاح'],['البطاقات',a.cards||'غير متاح'],['الهداف المحتمل',a.top_scorer||'غير متاح']];
+ $('detailContent').innerHTML='<div class="analysis-grid">'+fields.map(f=>`<div class="analysis-item">${escapeHtml(f[0])}<b>${escapeHtml(String(f[1]))}</b><span>حسب البيانات المتاحة</span></div>`).join('')+'</div>'+
+ '<div class="notice">درجة الثقة: '+escapeHtml(String(a.confidence??'غير متاحة'))+' · المصادر: '+escapeHtml((m.sources||[]).map(s=>s.name||s).join('، ')||'لم تُرفق مصادر')+'</div>';
+ $('matchDetail').classList.add('show');$('matchDetail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeDetail(){$('matchDetail').classList.remove('show')}
+function formatPct(v){return v==null?'غير متاح':(Number(v)<=1?Number(v)*100:Number(v)).toFixed(1)+'%'}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
